@@ -164,3 +164,22 @@ cd speech-to-text/backend
   - `WHISPER_DEVICE=cpu`
   - `WHISPER_COMPUTE_TYPE=int8`
 - Ensure your reverse proxy/platform supports WebSocket upgrades (`wss://`). Both Render and Railway support WebSockets natively on `/ws/transcribe`.
+- 
+## Architecture Overview
+
+The application follows a client-server architecture.
+
+- **Frontend:** React and Vite provide the user interface and microphone audio capture.
+- **Backend:** FastAPI handles REST API requests and WebSocket audio streaming.
+- **Speech Recognition:** Faster-Whisper processes multilingual audio.
+- **Database:** MySQL stores transcription history using SQLAlchemy ORM.
+
+## API Endpoints
+
+- `GET /health` - Checks backend health.
+- `GET /api/transcriptions` - Retrieves transcription history.
+- `POST /api/transcriptions` - Saves a transcription.
+- `PUT /api/transcriptions` - Updates a transcription.
+- `DELETE /api/transcriptions` - Deletes a transcription.
+- `WS /ws/transcribe` - Streams audio for live transcription.
+
