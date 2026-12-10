@@ -50,16 +50,28 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
     )
 
 
+
 @app.get("/health", tags=["Health"])
 def health_check():
     db_ok, db_detail = check_database_health()
-    return {
+
+    response_data = {
         "status": "ok" if db_ok else "degraded",
         "database": db_detail,
         "whisper_model_size": settings.WHISPER_MODEL_SIZE,
         "whisper_loaded": whisper_service.is_loaded,
         "active_ws_connections": len(websocket.manager.active_connections),
     }
+
+    return JSONResponse(
+        status_code=(
+            status.HTTP_200_OK
+            if db_ok
+            else status.HTTP_503_SERVICE_UNAVAILABLE
+        ),
+        content=response_data,
+    )
+
 
 
 @app.post("/api/model/warmup", tags=["Health"])
