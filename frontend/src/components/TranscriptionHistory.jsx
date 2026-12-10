@@ -168,7 +168,7 @@ export function TranscriptionHistory({
                     </td>
                     <td>
                       <span className={getLanguageBadgeClass(item.detected_language)}>
-                        {item.detected_language}
+                        {item.detected_language || 'Unknown'}
                       </span>
                     </td>
                     <td style={{ whiteSpace: 'nowrap' }}>
