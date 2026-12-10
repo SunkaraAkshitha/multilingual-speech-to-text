@@ -79,15 +79,11 @@ CREATE DATABASE IF NOT EXISTS speech_to_text_db
 ### 2. Backend Setup (FastAPI + Faster-Whisper)
 
 ```bash
-cd speech-to-text/backend
+cd backend
 python -m venv .venv
-
-# Windows (PowerShell)
-.\.venv\Scripts\Activate.ps1
-# macOS / Linux
-# source .venv/bin/activate
-
+.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
 Create your local `.env` from `.env.example`:
@@ -111,9 +107,8 @@ Verify health: `http://localhost:8000/health`
 ### 3. Frontend Setup (React + Vite)
 
 ```bash
-cd speech-to-text/frontend
+cd frontend
 npm install
-cp .env.example .env
 npm run dev
 ```
 
@@ -122,8 +117,8 @@ Open `http://localhost:5173` in Chrome or Edge and grant microphone permissions 
 ### 4. Running Automated Tests
 
 ```bash
-cd speech-to-text/backend
-.\.venv\Scripts\pytest.exe -v
+cd backend
+pytest -v
 ```
 
 ---
