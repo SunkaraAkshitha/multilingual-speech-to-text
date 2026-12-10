@@ -109,10 +109,14 @@ def create_transcription(db: Session, payload: TranscriptionCreate) -> Transcrip
         created_at=now_utc,
         updated_at=now_utc,
     )
-    db.add(record)
-    db.commit()
-    db.refresh(record)
-    return record
+    try:
+        db.add(record)
+        db.commit()
+        db.refresh(record)
+        return record
+    except Exception:
+        db.rollback()
+        raise
 
 
 def get_transcription(db: Session, transcription_id: int) -> Optional[Transcription]:
@@ -136,9 +140,13 @@ def update_transcription(
         record.duration = round(payload.duration, 2)
 
     record.updated_at = datetime.now(timezone.utc).replace(tzinfo=None)
-    db.commit()
-    db.refresh(record)
-    return record
+    try:
+        db.commit()
+        db.refresh(record)
+        return record
+    except Exception:
+        db.rollback()
+        raise
 
 
 def delete_transcription(db: Session, transcription_id: int) -> bool:
@@ -146,6 +154,10 @@ def delete_transcription(db: Session, transcription_id: int) -> bool:
     record = get_transcription(db, transcription_id)
     if not record:
         return False
-    db.delete(record)
-    db.commit()
-    return True
+    try:
+        db.delete(record)
+        db.commit()
+        return True
+    except Exception:
+        db.rollback()
+        raise
